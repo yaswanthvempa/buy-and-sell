@@ -83,3 +83,11 @@ def test_neon_url_uses_psycopg_driver_in_a_fresh_process():
     )
 
     assert result.returncode == 0, result.stderr
+
+
+def test_model_tables_compile_for_postgresql():
+    from sqlalchemy.dialects import postgresql
+    from sqlalchemy.schema import CreateTable
+
+    for table in db.metadata.sorted_tables:
+        CreateTable(table).compile(dialect=postgresql.dialect())

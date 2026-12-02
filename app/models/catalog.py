@@ -37,7 +37,13 @@ class Product(db.Model):
     price = db.Column(db.Numeric(10, 2), nullable=False)
     image_filename = db.Column(db.String(255))
     status = db.Column(
-        db.Enum("pending", "approved", "rejected", "archived"),
+        db.Enum(
+            "pending",
+            "approved",
+            "rejected",
+            "archived",
+            name="product_status",
+        ),
         nullable=False,
         default="pending",
     )

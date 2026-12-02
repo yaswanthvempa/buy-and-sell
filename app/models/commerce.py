@@ -55,7 +55,14 @@ class Order(db.Model):
     vendor_id = db.Column(db.BigInteger, db.ForeignKey("vendors.id"), nullable=False)
     checkout_key = db.Column(db.String(36), nullable=False)
     status = db.Column(
-        db.Enum("placed", "processing", "shipped", "delivered", "cancelled"),
+        db.Enum(
+            "placed",
+            "processing",
+            "shipped",
+            "delivered",
+            "cancelled",
+            name="order_status",
+        ),
         nullable=False,
         default="placed",
     )
@@ -101,10 +108,16 @@ class Payment(db.Model):
     order_id = db.Column(
         db.BigInteger, db.ForeignKey("orders.id"), nullable=False, unique=True
     )
-    provider = db.Column(db.Enum("mock"), nullable=False, default="mock")
+    provider = db.Column(
+        db.Enum("mock", name="payment_provider"), nullable=False, default="mock"
+    )
     amount = db.Column(db.Numeric(12, 2), nullable=False)
     status = db.Column(
-        db.Enum("pending", "succeeded", "failed"), nullable=False, default="pending"
+        db.Enum(
+            "pending", "succeeded", "failed", name="payment_status"
+        ),
+        nullable=False,
+        default="pending",
     )
     reference = db.Column(db.String(64), unique=True)
     created_at = db.Column(db.DateTime, nullable=False, default=utcnow)

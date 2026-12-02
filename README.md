@@ -96,7 +96,7 @@ These are public demonstration credentials, not private developer credentials. T
 
 ## Free-tier deployment with Vercel and Neon
 
-Deployment is not complete until the deployed website and database have been tested. The deployment files select Vercel's Python runtime and Neon PostgreSQL; the existing MySQL setup remains for local development.
+Deployment is not complete until the deployed website and database have been tested. The deployment files select Vercel's Python runtime and Neon PostgreSQL; runtime packages are listed in `pyproject.toml`, while `requirements.txt` supports local setup. The existing MySQL setup remains for local development.
 
 1. Push this project to a GitHub repository and import it into Vercel. Use the project root as the root directory and a free Hobby plan. The Vercel build script copies checked-in assets into `public/static`.
 2. Create a Neon PostgreSQL project on its free tier. Copy its pooled connection URL from the Neon dashboard; do not put it in GitHub or this README.

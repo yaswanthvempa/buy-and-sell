@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Manage customers{% endblock %}
+{% block content %}
+<section class="wrap section-space">
+    <p class="eyebrow">Marketplace administration</p><h1>Customers</h1>
+    {% include "admin/_nav.html" %}
+    <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Email</th><th>Joined</th><th>Account</th><th>Action</th></tr></thead><tbody>
+        {% for user in users %}
+            <tr><td>{{ user.full_name }}</td><td>{{ user.email }}</td><td>{{ user.created_at.strftime('%d %b %Y') }}</td><td>{{ 'Active' if user.is_active else 'Disabled' }}</td><td>
+                <form action="{{ url_for('admin.update_customer_status', user_id=user.id) }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="active" value="{{ 'false' if user.is_active else 'true' }}"><button class="text-button" type="submit">{{ 'Disable' if user.is_active else 'Enable' }}</button></form>
+            </td></tr>
+        {% else %}<tr><td colspan="5">No customer accounts yet.</td></tr>{% endfor %}
+    </tbody></table></div>
+</section>
+{% endblock %}

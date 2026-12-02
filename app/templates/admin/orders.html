@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Marketplace orders{% endblock %}
+{% block content %}
+<section class="wrap section-space">
+    <p class="eyebrow">Marketplace administration</p><h1>Orders</h1>
+    {% include "admin/_nav.html" %}
+    <div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Vendor</th><th>Placed</th><th>Status</th><th>Total</th><th>Payment</th></tr></thead><tbody>
+        {% for order in orders %}
+            <tr><td class="mono">#{{ order.order_number[:8] }}</td><td>{{ order.customer.full_name }}</td><td>{{ order.vendor.business_name }}</td><td>{{ order.created_at.strftime('%d %b %Y') }}</td><td><span class="status status-{{ order.status }}">{{ order.status|title }}</span></td><td>₹{{ "{:,.2f}".format(order.total) }}</td><td>{{ order.payment.status|title if order.payment else 'Pending' }} · mock</td></tr>
+        {% else %}<tr><td colspan="7">No orders yet.</td></tr>{% endfor %}
+    </tbody></table></div>
+</section>
+{% endblock %}

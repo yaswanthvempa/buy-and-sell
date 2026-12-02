@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Incoming orders{% endblock %}
+{% block content %}
+<section class="wrap section-space">
+    <p class="eyebrow">Seller space</p><h1>Incoming orders</h1>
+    {% if orders %}
+        <div class="order-stack">
+            {% for order in orders %}
+                <article class="order-card">
+                    <div class="order-card-heading"><div><p class="eyebrow">#{{ order.order_number[:8] }} · {{ order.created_at.strftime('%d %b %Y') }}</p><h2>{{ order.customer.full_name }}</h2></div><span class="status status-{{ order.status }}">{{ order.status|title }}</span></div>
+                    <ul class="plain-list">{% for item in order.items %}<li>{{ item.quantity }} × {{ item.product_name }} <span>₹{{ "{:,.2f}".format(item.unit_price * item.quantity) }}</span></li>{% endfor %}</ul>
+                    <div class="order-card-footer"><strong>Total: ₹{{ "{:,.2f}".format(order.total) }}</strong>
+                        {% if order.status == 'placed' or order.status == 'processing' or order.status == 'shipped' %}
+                            <form action="{{ url_for('vendor.update_order_status', order_id=order.id) }}" method="post">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                {% if order.status == 'placed' %}<input type="hidden" name="status" value="processing"><button class="button button-outline" type="submit">Mark processing</button>
+                                {% elif order.status == 'processing' %}<input type="hidden" name="status" value="shipped"><button class="button button-outline" type="submit">Mark shipped</button>
+                                {% else %}<input type="hidden" name="status" value="delivered"><button class="button button-outline" type="submit">Mark delivered</button>{% endif %}
+                            </form>
+                        {% endif %}
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state"><h2>No incoming orders</h2><p>Orders for your shop will appear here.</p></div>
+    {% endif %}
+</section>
+{% endblock %}

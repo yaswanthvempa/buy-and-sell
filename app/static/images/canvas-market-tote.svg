@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 700" role="img" aria-labelledby="title">
+  <title id="title">Natural canvas market tote</title>
+  <rect width="800" height="700" fill="#e8e5db"/>
+  <rect x="92" y="95" width="616" height="510" fill="#d8d9cb"/>
+  <circle cx="633" cy="164" r="84" fill="#c6cdb9"/>
+  <path d="M230 275h340l-35 325H265z" fill="#c7a982"/>
+  <path d="M308 284c4-120 44-178 92-178s88 58 92 178" fill="none" stroke="#9e825f" stroke-width="26"/>
+  <path d="M250 335h300" stroke="#b5956f" stroke-width="8" opacity=".7"/>
+  <text x="400" y="455" fill="#655c4d" font-family="Georgia,serif" font-size="32" text-anchor="middle" letter-spacing="4">MARKET</text>
+  <path d="M286 536h229" stroke="#ad8f6b" stroke-width="3"/>
+</svg>

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Manage categories{% endblock %}
+{% block content %}
+<section class="wrap section-space">
+    <p class="eyebrow">Marketplace administration</p><h1>Categories</h1>
+    {% include "admin/_nav.html" %}
+    <div class="admin-columns">
+        <div class="form-panel">
+            <h2>Add a category</h2>
+            <form method="post" class="stack-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <label for="name">Name</label><input id="name" name="name" maxlength="100" required>
+                <label for="description">Description</label><textarea id="description" name="description" maxlength="500" rows="3"></textarea>
+                <button class="button button-dark" type="submit">Add category</button>
+            </form>
+        </div>
+        <div class="category-admin-list">
+            {% for category in categories %}
+                <article class="category-admin-card">
+                    <form action="{{ url_for('admin.update_category', category_id=category.id) }}" method="post" class="stack-form">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <label for="category-name-{{ category.id }}">Category name</label><input id="category-name-{{ category.id }}" name="name" value="{{ category.name }}" required maxlength="100">
+                        <label for="category-description-{{ category.id }}">Description</label><input id="category-description-{{ category.id }}" name="description" value="{{ category.description or '' }}" maxlength="500">
+                        <label class="checkbox-label"><input type="checkbox" name="active" value="true" {% if category.is_active %}checked{% endif %}> Available in marketplace</label>
+                        <button class="button button-outline" type="submit">Save changes</button>
+                    </form>
+                </article>
+            {% else %}<p>No categories yet.</p>{% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

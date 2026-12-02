@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 700" role="img" aria-labelledby="title">
+  <title id="title">Linen table runner on a wooden table</title>
+  <rect width="800" height="700" fill="#e9e3d8"/>
+  <rect y="380" width="800" height="320" fill="#b99470"/>
+  <path d="M75 390h650l-74 310H150z" fill="#d2b798"/>
+  <path d="M235 310h330l56 390H179z" fill="#f3efe6"/>
+  <path d="M252 315h18v385h-18zm278 0h18v385h-18z" fill="#ddd6ca" opacity=".8"/>
+  <ellipse cx="400" cy="298" rx="157" ry="34" fill="#f7f5ef"/>
+  <path d="M344 280h112l-11 38h-90z" fill="#8b9b80"/>
+  <path d="M375 282v-84m25 84v-110m24 110v-74" stroke="#718269" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="260" cy="338" rx="56" ry="18" fill="#d4ab7f"/>
+  <ellipse cx="540" cy="342" rx="45" ry="16" fill="#c6a889"/>
+  <circle cx="260" cy="331" r="13" fill="#b06a4f"/>
+  <circle cx="540" cy="335" r="11" fill="#8f6e54"/>
+</svg>

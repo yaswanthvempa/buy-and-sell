@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Order details{% endblock %}
+{% block content %}
+<section class="wrap narrow section-space">
+    <p class="eyebrow">Order from {{ order.vendor.business_name }}</p>
+    <h1>Thanks for your order.</h1>
+    <p>Order <span class="mono">#{{ order.order_number[:8] }}</span> · Placed {{ order.created_at.strftime('%d %b %Y') }}</p>
+    <div class="order-status-panel">
+        <span class="status status-{{ order.status }}">{{ order.status|title }}</span>
+        <p>Your seller will update the status as your order is prepared and shipped.</p>
+    </div>
+    <div class="summary-panel">
+        {% for item in order.items %}
+            <div class="summary-line"><span>{{ item.quantity }} × {{ item.product_name }}</span><strong>₹{{ "{:,.2f}".format(item.unit_price * item.quantity) }}</strong></div>
+        {% endfor %}
+        <div class="summary-line summary-total"><span>Total</span><strong>₹{{ "{:,.2f}".format(order.total) }}</strong></div>
+        <p class="tiny-note">Payment: mock demo payment · {{ order.payment.status|title if order.payment else 'Pending' }}</p>
+    </div>
+    <p><a class="text-link" href="{{ url_for('orders.history') }}">Back to order history</a></p>
+</section>
+{% endblock %}

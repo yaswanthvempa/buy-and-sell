@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Page not found{% endblock %}
+{% block content %}
+<section class="wrap narrow section-space empty-state"><p class="eyebrow">404 · Not found</p><h1>We couldn't find that page.</h1><p>It may have moved, or the listing is no longer available.</p><a class="button button-dark" href="{{ url_for('products.index') }}">Browse the marketplace</a></section>
+{% endblock %}

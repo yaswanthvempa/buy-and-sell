@@ -1,0 +1,24 @@
+<article class="product-card">
+    <a class="product-image" href="{{ url_for('products.detail', product_id=product.id) }}">
+        {% if product.image_filename %}
+            <img src="{{ url_for('static', filename='uploads/' ~ product.image_filename) }}" alt="{{ product.name }}">
+        {% elif product.slug == 'linen-table-runner' %}
+            <img src="{{ url_for('static', filename='images/linen-table-runner.svg') }}" alt="{{ product.name }}">
+        {% elif product.slug == 'canvas-market-tote' %}
+            <img src="{{ url_for('static', filename='images/canvas-market-tote.svg') }}" alt="{{ product.name }}">
+        {% elif product.slug == 'field-notes-journal' %}
+            <img src="{{ url_for('static', filename='images/field-notes-journal.svg') }}" alt="{{ product.name }}">
+        {% else %}
+            <img src="{{ url_for('static', filename='images/product-placeholder.svg') }}" alt="{{ product.name }}">
+        {% endif %}
+    </a>
+    <div class="product-meta">
+        <p class="eyebrow">{{ product.category.name }}</p>
+        <h3><a href="{{ url_for('products.detail', product_id=product.id) }}">{{ product.name }}</a></h3>
+        <p class="vendor-name">By {{ product.vendor.business_name }}</p>
+        <div class="price-row">
+            <strong>₹{{ "{:,.2f}".format(product.price) }}</strong>
+            <span>{{ product.inventory.quantity if product.inventory else 0 }} in stock</span>
+        </div>
+    </div>
+</article>

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Shop independent{% endblock %}
+{% block content %}
+<section class="hero wrap">
+    <div class="hero-copy">
+        <p class="eyebrow">Good things, made thoughtfully</p>
+        <h1>Find your next<br>everyday favourite.</h1>
+        <p>Discover useful, well-made pieces from independent makers and small shops.</p>
+        <a class="button button-dark" href="#shop">Explore the collection</a>
+    </div>
+    <div class="hero-art" role="img" aria-label="Illustration of thoughtfully chosen home goods">
+        <div class="hero-art-note">A little more<br>considered.</div>
+        <div class="hero-object hero-vase"></div>
+        <div class="hero-object hero-book"></div>
+        <div class="hero-object hero-plant"></div>
+    </div>
+</section>
+<section class="wrap section-space" id="shop">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">{% if search %}Search results{% else %}The marketplace{% endif %}</p>
+            <h2>{% if search %}Results for “{{ search }}”{% else %}A few good finds{% endif %}</h2>
+        </div>
+        <form class="filter-form" method="get" action="{{ url_for('products.index') }}">
+            {% if search %}<input type="hidden" name="q" value="{{ search }}">{% endif %}
+            <label for="category-filter">Category</label>
+            <select id="category-filter" name="category" onchange="this.form.submit()">
+                <option value="">All categories</option>
+                {% for category in nav_categories %}
+                    <option value="{{ category.slug }}" {% if selected_category == category.slug %}selected{% endif %}>{{ category.name }}</option>
+                {% endfor %}
+            </select>
+            <noscript><button class="button button-outline" type="submit">Filter</button></noscript>
+        </form>
+    </div>
+    {% if products %}
+        <div class="product-grid">
+            {% for product in products %}
+                {% include "products/_card.html" %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h3>No listings found</h3>
+            <p>Try a different search or browse all of the current collection.</p>
+            <a class="button button-outline" href="{{ url_for('products.index') }}">Show everything</a>
+        </div>
+    {% endif %}
+</section>
+<section class="maker-callout">
+    <div class="wrap maker-inner">
+        <div><p class="eyebrow">For independent shops</p><h2>Have something good to share?</h2></div>
+        <a class="button button-light" href="{{ url_for('auth.register_vendor') }}">Open a shop</a>
+    </div>
+</section>
+{% endblock %}

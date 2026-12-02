@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Manage vendors{% endblock %}
+{% block content %}
+<section class="wrap section-space">
+    <p class="eyebrow">Marketplace administration</p><h1>Vendors</h1>
+    {% include "admin/_nav.html" %}
+    <div class="table-wrap"><table><thead><tr><th>Shop</th><th>Owner</th><th>Applied</th><th>Status</th><th>Review</th></tr></thead><tbody>
+        {% for vendor in vendors %}
+            <tr><td><strong>{{ vendor.business_name }}</strong><small class="table-sub">{{ vendor.description or '' }}</small></td><td>{{ vendor.user.full_name }}<small class="table-sub">{{ vendor.user.email }}</small></td><td>{{ vendor.created_at.strftime('%d %b %Y') }}</td><td><span class="status status-{{ vendor.status }}">{{ vendor.status|title }}</span></td><td>
+                <form class="inline-form" action="{{ url_for('admin.update_vendor_status', vendor_id=vendor.id) }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><select name="status" aria-label="Set vendor status"><option value="approved">Approve</option><option value="rejected">Reject</option><option value="suspended">Suspend</option></select><button class="text-button" type="submit">Save</button></form>
+            </td></tr>
+        {% else %}<tr><td colspan="5">No vendor applications yet.</td></tr>{% endfor %}
+    </tbody></table></div>
+</section>
+{% endblock %}

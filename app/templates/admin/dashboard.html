@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Marketplace administration{% endblock %}
+{% block content %}
+<section class="wrap section-space">
+    <p class="eyebrow">Marketplace administration</p><h1>Overview</h1>
+    {% include "admin/_nav.html" %}
+    <div class="metric-grid">
+        <article class="metric-card"><span>Customers</span><strong>{{ customer_count }}</strong><a href="{{ url_for('admin.customers') }}">Manage accounts</a></article>
+        <article class="metric-card"><span>Vendors</span><strong>{{ vendor_count }}</strong><a href="{{ url_for('admin.vendors') }}">Review shops</a></article>
+        <article class="metric-card"><span>Listings awaiting review</span><strong>{{ pending_products }}</strong><a href="{{ url_for('admin.products', status='pending') }}">Review listings</a></article>
+        <article class="metric-card"><span>Orders</span><strong>{{ order_count }}</strong><a href="{{ url_for('admin.orders') }}">View all orders</a></article>
+    </div>
+    <div class="summary-panel"><span class="eyebrow">Marketplace sales</span><p class="large-number">₹{{ "{:,.2f}".format(sales_total) }}</p><small>Excludes cancelled orders</small></div>
+    <div class="section-heading"><h2>Recent activity: orders</h2><a class="text-link" href="{{ url_for('admin.orders') }}">All orders</a></div>
+    {% if latest_orders %}
+        <div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Shop</th><th>Status</th><th>Total</th></tr></thead><tbody>
+            {% for order in latest_orders %}<tr><td class="mono">#{{ order.order_number[:8] }}</td><td>{{ order.customer.full_name }}</td><td>{{ order.vendor.business_name }}</td><td><span class="status status-{{ order.status }}">{{ order.status|title }}</span></td><td>₹{{ "{:,.2f}".format(order.total) }}</td></tr>{% endfor %}
+        </tbody></table></div>
+    {% else %}<div class="empty-state compact"><p>Marketplace orders will appear here.</p></div>{% endif %}
+</section>
+{% endblock %}

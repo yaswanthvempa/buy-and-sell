@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Your listings{% endblock %}
+{% block content %}
+<section class="wrap section-space">
+    <div class="section-heading">
+        <div><p class="eyebrow">Seller space</p><h1>Your listings</h1></div>
+        <a class="button button-dark" href="{{ url_for('vendor.new_product') }}">Add a listing</a>
+    </div>
+    {% if products %}
+        <div class="table-wrap"><table><thead><tr><th>Product</th><th>Price</th><th>Stock</th><th>Listing status</th><th>Update stock</th><th></th></tr></thead><tbody>
+            {% for product in products %}
+                <tr>
+                    <td><strong>{{ product.name }}</strong><small class="table-sub">{{ product.category.name }}</small></td>
+                    <td>₹{{ "{:,.2f}".format(product.price) }}</td>
+                    <td>{{ product.inventory.quantity if product.inventory else 0 }}</td>
+                    <td><span class="status status-{{ product.status }}">{{ product.status|title }}</span></td>
+                    <td><form class="inline-form" action="{{ url_for('inventory.update', product_id=product.id) }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label class="sr-only" for="stock-{{ product.id }}">New stock quantity</label><input id="stock-{{ product.id }}" type="number" name="quantity" min="0" value="{{ product.inventory.quantity if product.inventory else 0 }}" required><button class="text-button" type="submit">Save</button></form></td>
+                    <td class="table-actions"><a class="text-link" href="{{ url_for('vendor.edit_product', product_id=product.id) }}">Edit</a>
+                        {% if product.status != 'archived' %}<form action="{{ url_for('vendor.delete_product', product_id=product.id) }}" method="post" data-confirm="Archive this listing?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="text-button text-danger" type="submit">Archive</button></form>{% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody></table></div>
+    {% else %}
+        <div class="empty-state"><h2>Your shop is ready for its first listing.</h2><p>Add a product and send it for administrator review.</p><a class="button button-dark" href="{{ url_for('vendor.new_product') }}">Add a listing</a></div>
+    {% endif %}
+</section>
+{% endblock %}

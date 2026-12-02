@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<section class="wrap narrow section-space empty-state"><p class="eyebrow">Request could not be completed</p><h1>{{ title }}</h1><p>{{ message }}</p><a class="button button-outline" href="{{ url_for('products.index') }}">Back to the marketplace</a></section>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Your bag{% endblock %}
+{% block content %}
+<section class="wrap section-space">
+    <div class="section-heading">
+        <div><p class="eyebrow">Your selection</p><h1>Your bag</h1></div>
+        <a class="text-link" href="{{ url_for('products.index') }}">Continue shopping</a>
+    </div>
+    {% if items %}
+        <div class="cart-layout">
+            <div class="cart-list">
+                {% for item in items %}
+                    <article class="cart-item">
+                        <a class="cart-thumb" href="{{ url_for('products.detail', product_id=item.product.id) }}">
+                            {% if item.product.image_filename %}
+                                <img src="{{ url_for('static', filename='uploads/' ~ item.product.image_filename) }}" alt="">
+                            {% else %}
+                                <img src="{{ url_for('static', filename='images/product-placeholder.svg') }}" alt="">
+                            {% endif %}
+                        </a>
+                        <div class="cart-item-info">
+                            <p class="eyebrow">{{ item.product.vendor.business_name }}</p>
+                            <h2><a href="{{ url_for('products.detail', product_id=item.product.id) }}">{{ item.product.name }}</a></h2>
+                            <p>₹{{ "{:,.2f}".format(item.product.price) }} each</p>
+                            <div class="cart-actions">
+                                <form class="inline-form" action="{{ url_for('cart.update_item', item_id=item.id) }}" method="post">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <label class="sr-only" for="quantity-{{ item.id }}">Quantity</label>
+                                    <input id="quantity-{{ item.id }}" type="number" name="quantity" min="1" max="{{ item.product.inventory.quantity if item.product.inventory else 0 }}" value="{{ item.quantity }}" required>
+                                    <button class="text-button" type="submit">Update</button>
+                                </form>
+                                <form action="{{ url_for('cart.remove_item', item_id=item.id) }}" method="post">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button class="text-button text-danger" type="submit">Remove</button>
+                                </form>
+                            </div>
+                        </div>
+                        <strong class="cart-line-total">₹{{ "{:,.2f}".format(item.product.price * item.quantity) }}</strong>
+                    </article>
+                {% endfor %}
+            </div>
+            <aside class="summary-panel">
+                <h2>Order summary</h2>
+                <div class="summary-line"><span>Subtotal</span><strong>₹{{ "{:,.2f}".format(total) }}</strong></div>
+                <p class="muted small">Shipping and taxes are not included in this demo.</p>
+                <a class="button button-dark button-wide" href="{{ url_for('orders.checkout') }}">Continue to checkout</a>
+                <p class="tiny-note">Mock payment only. No card details are requested.</p>
+            </aside>
+        </div>
+    {% else %}
+        <div class="empty-state"><h2>Your bag is taking a breather.</h2><p>Browse the marketplace and add something useful.</p><a class="button button-dark" href="{{ url_for('products.index') }}">Browse products</a></div>
+    {% endif %}
+</section>
+{% endblock %}

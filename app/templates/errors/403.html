@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Not permitted{% endblock %}
+{% block content %}
+<section class="wrap narrow section-space empty-state"><p class="eyebrow">403 · Not permitted</p><h1>This area isn't available to this account.</h1><p>Sign in with an account that has the right role, or return to the marketplace.</p><a class="button button-dark" href="{{ url_for('products.index') }}">Back to the marketplace</a></section>
+{% endblock %}

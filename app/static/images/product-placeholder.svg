@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 700" role="img" aria-labelledby="title">
+  <title id="title">Product image placeholder</title>
+  <rect width="800" height="700" fill="#e9e5dc"/>
+  <circle cx="400" cy="315" r="130" fill="#d8d2c5"/>
+  <path d="M340 390c0-38 27-68 60-68s60 30 60 68v22H340z" fill="#80907a"/>
+  <path d="M365 320c0-53 17-83 35-83s35 30 35 83" fill="none" stroke="#80907a" stroke-width="13"/>
+  <text x="400" y="500" fill="#6c7166" font-family="Arial,sans-serif" font-size="22" text-anchor="middle" letter-spacing="3">A GOOD FIND</text>
+</svg>

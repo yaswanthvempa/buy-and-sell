@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 700" role="img" aria-labelledby="title">
+  <title id="title">Recycled paper field notes journal</title>
+  <rect width="800" height="700" fill="#e8e2d7"/>
+  <rect x="113" y="112" width="574" height="476" fill="#d6c6ae"/>
+  <g transform="rotate(-7 405 350)">
+    <rect x="246" y="160" width="320" height="414" rx="5" fill="#526d5a"/>
+    <rect x="265" y="180" width="282" height="374" fill="#627b67"/>
+    <path d="M300 298h208M300 324h168M300 350h197" stroke="#d4ddce" stroke-width="3" opacity=".8"/>
+    <text x="406" y="249" fill="#f4f1e8" font-family="Georgia,serif" font-size="24" text-anchor="middle" letter-spacing="3">FIELD NOTES</text>
+    <path d="M406 375c-40-55-93-10-14 68 78-78 27-123-14-68z" fill="#d2b493"/>
+  </g>
+  <path d="M176 539h125" stroke="#a78b6e" stroke-width="11" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<section class="wrap narrow section-space">
+    <div class="form-panel">
+        <p class="eyebrow">Welcome back</p>
+        <h1>Sign in to your account</h1>
+        <p>Customers, shop owners and administrators use the same sign-in page.</p>
+        <form method="post" class="stack-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="next" value="{{ next_url or '' }}">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" value="{{ request.form.get('email', '') }}">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <button class="button button-dark button-wide" type="submit">Sign in</button>
+        </form>
+        <p class="form-footnote">New to Field & Found? <a href="{{ url_for('auth.register') }}">Create a customer account</a>.</p>
+        <p class="form-footnote">Want to sell? <a href="{{ url_for('auth.register_vendor') }}">Apply for a shop account</a>.</p>
+    </div>
+</section>
+{% endblock %}

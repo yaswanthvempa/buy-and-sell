@@ -2,7 +2,7 @@
 
 ## Current status
 
-The local Flask/MySQL marketplace MVP is implemented. A Vercel + Neon PostgreSQL free-tier deployment path is being prepared at the user's request; the project has not yet been pushed or deployed.
+The Flask/MySQL marketplace MVP is implemented and deployed to Vercel with Neon PostgreSQL. The production homepage and category data load successfully. Rotate the exposed Neon password and Flask secret before treating the deployment as ready for public use; customer, vendor, admin and checkout workflows still need hosted testing.
 
 ## Completed phases
 
@@ -16,11 +16,12 @@ The local Flask/MySQL marketplace MVP is implemented. A Vercel + Neon PostgreSQL
 8. **Cart and checkout:** Implemented transactional, idempotent checkout with inventory locking, stock reduction, per-vendor orders and mock payments.
 9. **Frontend:** Added responsive role-specific pages with a consistent marketplace design. Browser smoke checks confirmed the homepage and customer, vendor and administrator dashboards render and demo sign-in works.
 10. **Tests and documentation:** Added MySQL integration tests and setup/learning/deployment documentation. The latest full run completed with **20 passed**.
-11. **Deployment preparation:** Added Neon PostgreSQL URL support, a Vercel WSGI entry point and static-asset build, plus safe database initialization and administrator bootstrap commands. PostgreSQL model DDL compiles for all 10 tables; a live Neon database and Vercel deployment have not yet been tested.
+11. **Deployment:** Added Neon PostgreSQL URL support, a Vercel WSGI entry point and static-asset build, plus safe database initialization and administrator bootstrap commands. Fixed Vercel dependency installation and PostgreSQL enum naming. The Neon schema was initialized and the public homepage/category queries were smoke-tested successfully.
 
 ## Database verification
 
 - The local MySQL project database contains 10 tables, 13 foreign keys and 6 check constraints.
+- The Neon database was initialized with all 10 tables and starter categories; the deployed homepage successfully queried the categories.
 - Seed data includes 5 categories, 3 products and their inventory rows, plus customer, vendor and administrator demo accounts.
 - A temporary SQL CRUD smoke check exercised `SELECT`, `INSERT`, `UPDATE` and `DELETE`; its test row was removed.
 - Tests use MySQL and clean up their own prefixed test records. No other database was modified.
@@ -37,9 +38,11 @@ The local Flask/MySQL marketplace MVP is implemented. A Vercel + Neon PostgreSQL
 - [x] Database relationships, constraints and transaction behavior.
 - [x] Browser smoke checks for the marketplace homepage and customer, vendor and admin dashboards.
 - [ ] Dedicated small-screen visual review.
-- [ ] Push to the selected public GitHub repository after the final secret/ignore review.
-- [ ] Initialize and verify the Neon PostgreSQL database.
-- [ ] Deploy to Vercel and verify the public site, role permissions, checkout and stock updates.
+- [x] Push to the selected public GitHub repository.
+- [x] Initialize the Neon PostgreSQL schema and verify the deployed homepage/category query.
+- [x] Deploy to Vercel and smoke-test the production homepage.
+- [ ] Rotate the exposed Neon password and Flask secret, update local/Vercel environment values, and redeploy.
+- [ ] Verify hosted sign-in, role permissions, vendor listings, checkout and inventory updates.
 
 ## Environment notes
 
@@ -48,4 +51,4 @@ The local Flask/MySQL marketplace MVP is implemented. A Vercel + Neon PostgreSQL
 - Payment processing is mock-only. No card details are collected.
 - The optional Neon route uses PostgreSQL through `DATABASE_URL`; local MySQL remains supported.
 - Product image uploads are disabled on Vercel until persistent object storage is added. Local uploads remain enabled.
-- Deployment is not complete. Use provider secrets for the database URL and session key; never put them in the public repository.
+- Full deployment validation is incomplete until exposed credentials are rotated and hosted workflows are tested. Keep provider secrets out of the public repository.
